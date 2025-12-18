@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点击浏览器打开 - 请在浏览器中打开</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, system-ui, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f7f7f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .header {
+            background: linear-gradient(135deg, #07c160, #09b357);
+            color: white;
+            padding: 30px 20px;
+        }
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        .header p {
+            opacity: 0.95;
+            font-size: 15px;
+        }
+        .content {
+            padding: 35px 30px;
+        }
+        .icon {
+            font-size: 60px;
+            margin-bottom: 25px;
+        }
+        .primary-btn {
+            display: block;
+            background-color: #07c160;
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 500;
+            margin: 25px 0;
+            transition: background-color 0.3s;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+        .primary-btn:hover {
+            background-color: #06a952;
+        }
+        .tips {
+            background-color: #f0f9ff;
+            border-left: 4px solid #1890ff;
+            padding: 15px;
+            text-align: left;
+            border-radius: 4px;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #555;
+        }
+        .tips h3 {
+            color: #1890ff;
+            margin-bottom: 8px;
+        }
+        .url-display {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            word-break: break-all;
+            font-size: 14px;
+            text-align: left;
+            margin-top: 20px;
+            border: 1px dashed #ddd;
+        }
+        .copy-btn {
+            background-color: #f0f0f0;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        .copy-btn:hover {
+            background-color: #e0e0e0;
+        }
+        .footer {
+            padding: 20px;
+            font-size: 13px;
+            color: #999;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔗 链接访问引导</h1>
+            <p>，为了最佳体验，请在浏览器中打开</p>
+        </div>
+        
+        <div class="content">
+            <div class="icon">📱</div>
+            <p>点击链接浏览器中打开微信登录上课。</p>
+            
+            <!-- 跳转按钮 -->
+            <a id="jumpBtn" href="https://keep.fm/a/y9T4PkKW" target="_blank" class="primary-btn">
+                点击在浏览器中打开
+            </a>
+            
+            <!-- 操作指引 -->
+            <div class="tips">
+                <h3>💡 操作指引：</h3>
+                <p>1. 点击上方按钮后，“请在浏览器打开”<br>
+                   2. 请点击右上角 <strong>···</strong> 菜单<br>
+                   3. 在弹出的菜单中选择 <strong>“在浏览器打开”</strong> 或 <strong>“在Safari/Chrome中打开”</strong></p>
+            </div>
+            
+            <!-- 链接显示与复制区域 -->
+            <div class="url-display">
+                <p style="margin-bottom: 8px; font-weight: bold;">📎 苹果手机复制链接到Safari浏览器打开’：</p>
+                <p id="targetUrl">https://keep.fm/a/y9T4PkKW</p>
+            </div>
+            <button class="copy-btn" id="copyBtn">复制链接</button>
+        </div>
+        
+        <div class="footer">
+            <p>点击链接上课，点击后将跳转至课堂。</p>
+        </div>
+    </div>
+
+    <script>
+        // 核心目标链接
+        const targetUrl = "https://keep.fm/a/y9T4PkKW";
+        const jumpBtn = document.getElementById('jumpBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const urlDisplay = document.getElementById('targetUrl');
+        
+        // 更新页面中的链接
+        jumpBtn.href = targetUrl;
+        urlDisplay.textContent = targetUrl;
+        
+        // 复制链接功能
+        copyBtn.addEventListener('click', function() {
+            navigator.clipboard.writeText(targetUrl).then(() => {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ 已复制';
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('复制失败: ', err);
+                copyBtn.textContent = '❌ 复制失败';
+            });
+        });
+        
+        // 检测是否在微信中打开[citation:4][citation:6]
+        const isWechat = () => /micromessenger/i.test(navigator.userAgent);
+        
+        // 页面加载时的逻辑
+        window.addEventListener('DOMContentLoaded', () => {
+            if (isWechat()) {
+                console.log('点击链接上课。');
+                // 在微信中，尝试一些可能唤起浏览器的方案（主要针对安卓）[citation:9]
+                tryAutoJump();
+            } else {
+                console.log('当前在浏览器中，直接跳转。');
+                // 如果已经在浏览器，可以尝试直接跳转
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 800);
+            }
+        });
+        
+        // 尝试自动跳转（针对部分安卓微信）
+        function tryAutoJump() {
+            const ua = navigator.userAgent.toLowerCase();
+            const isAndroid = ua.indexOf('android') > -1 || ua.indexOf('adr') > -1;
+            
+            if (isAndroid) {
+                // 方案1：尝试使用微信协议唤起[citation:9]
+                setTimeout(() => {
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.src = `weixin://dl/browser/?url=${encodeURIComponent(targetUrl)}`;
+                    document.body.appendChild(iframe);
+                    setTimeout(() => document.body.removeChild(iframe), 300);
+                }, 500);
+                
+                // 方案2：延迟后尝试直接跳转（部分安卓微信允许）
+                setTimeout(() => {
+                    window.location.href = `weixin://dl/browser/?url=${encodeURIComponent(targetUrl)}`;
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
